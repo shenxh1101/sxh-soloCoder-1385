@@ -1,0 +1,182 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.92);
+  background-color: #0a0e1a;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 1280px;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #121829 0%, #0a0e1a 60%);
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-bg-secondary/60 backdrop-blur-xl border border-white/10 rounded-xl;
+  }
+
+  .glow-border-green {
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.15),
+      inset 0 0 15px rgba(0, 255, 136, 0.05);
+  }
+
+  .neon-text-green {
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5),
+      0 0 20px rgba(0, 255, 136, 0.3);
+  }
+
+  .neon-text-purple {
+    text-shadow: 0 0 10px rgba(99, 102, 241, 0.5),
+      0 0 20px rgba(99, 102, 241, 0.3);
+  }
+
+  .neon-text-orange {
+    text-shadow: 0 0 10px rgba(245, 158, 11, 0.5),
+      0 0 20px rgba(245, 158, 11, 0.3);
+  }
+
+  .neon-text-pink {
+    text-shadow: 0 0 10px rgba(236, 72, 153, 0.5),
+      0 0 20px rgba(236, 72, 153, 0.3);
+  }
+
+  .slider-track {
+    @apply h-2 rounded-full bg-bg-tertiary;
+  }
+
+  .control-btn {
+    @apply px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200 
+           border border-white/10 bg-bg-tertiary/50 hover:bg-bg-tertiary 
+           hover:border-white/20 hover:shadow-lg active:scale-95;
+  }
+
+  .toggle-btn {
+    @apply relative w-12 h-6 rounded-full transition-all duration-300 
+           border border-white/10;
+  }
+
+  .toggle-knob {
+    @apply absolute top-0.5 w-5 h-5 rounded-full transition-all duration-300 
+           bg-white shadow-lg;
+  }
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(to right, #1a2238, #2a3450);
+  border-radius: 3px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+input[type="range"].slider-alpha::-webkit-slider-thumb {
+  background: #6366f1;
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.6);
+}
+
+input[type="range"].slider-beta::-webkit-slider-thumb {
+  background: #f59e0b;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
+}
+
+input[type="range"].slider-theta::-webkit-slider-thumb {
+  background: #ec4899;
+  box-shadow: 0 0 10px rgba(236, 72, 153, 0.6);
+}
+
+input[type="range"].slider-noise::-webkit-slider-thumb {
+  background: #06b6d4;
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.6);
+}
+
+input[type="range"].slider-eog::-webkit-slider-thumb {
+  background: #ef4444;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.6);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+.grid-bg {
+  background-image: linear-gradient(
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
